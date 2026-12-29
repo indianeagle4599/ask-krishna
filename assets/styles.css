@@ -96,6 +96,11 @@ button:disabled {
   mask-image: url("index-icon.svg");
 }
 
+.ui-icon--info {
+  -webkit-mask-image: url("info-icon.svg");
+  mask-image: url("info-icon.svg");
+}
+
 .ui-icon--bookmark {
   -webkit-mask-image: url("bookmark-icon.svg");
   mask-image: url("bookmark-icon.svg");
@@ -182,6 +187,7 @@ button:disabled {
   font-weight: 600;
 }
 
+.about-button,
 .index-button,
 .bookmark-button {
   display: inline-flex;
@@ -639,4 +645,53 @@ body[data-page="read"] .center {
 
 h2.ref {
   font-weight: 400;
+}
+
+/* Home page about dialog, opened from the top bar. */
+.landing-about {
+  width: min(100% - 2rem, 34rem);
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid var(--subtle);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0.5rem 2rem var(--shadow);
+  overscroll-behavior: contain;
+  text-align: center;
+}
+
+.landing-about::backdrop {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+.landing-about h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.landing-about .muted {
+  font-size: 0.95rem;
+}
+
+.landing-about a {
+  color: var(--accent);
+  text-underline-offset: 0.2rem;
+}
+
+.landing-about ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin: 1rem 0 0.5rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--subtle);
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.landing-about ol a {
+  color: var(--muted);
 }

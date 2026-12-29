@@ -17,21 +17,21 @@
   ],
   "reader": {
     "name": "Read the Bhagavad Gita",
-    "description": "Read the Bhagavad Gita (Bhagavad Geeta, Geetha, Bhagavat Gita) online — all 18 adhyays, one shloka at a time: Sanskrit in Devanagari with English or Hindi meaning. Bookmark verses in Ask Krishna."
+    "description": "Read the Bhagavad Gita online, all 18 chapters, one verse at a time: Sanskrit in Devanagari with English or Hindi meaning. Bookmark verses in Ask Krishna."
   },
   "chapterPage": {
-    "title": "Bhagavad Gita Chapter {n}, {name} — all {count} shlokas",
-    "description": "Bhagavad Gita (Bhagavad Geeta, Geetha, Bhagavat Gita) Chapter {n}, {name} — adhyay {n}: all {count} shlokas (slokas) in Sanskrit (Devanagari) with English and Hindi meanings.",
+    "title": "Bhagavad Gita Chapter {n}: {name}, All {count} Verses",
+    "description": "Read Chapter {n} of the Bhagavad Gita, {name}: all {count} verses in Sanskrit with English and Hindi meanings.",
     "heading": "Bhagavad Gita Chapter {n}: {name}",
-    "intro": "All {count} shlokas (slokas) of adhyay {n} — {name} ({sa}), भगवद्गीता अध्याय {n}. From the Bhagavad Geeta, Geetha, or Bhagavat Gita; each shlok has its own page. Read in Ask Krishna (Krishna, Krsna, Krishn).",
+    "intro": "All {count} verses of {name}, in Sanskrit with English and Hindi meanings.",
     "readerLink": "Read one verse at a time in Ask Krishna",
     "attribution": "English translation: Swami Sivananda. Hindi translation: Swami Tejomayananda. Text from the VedicScriptures dataset (MIT License)."
   },
   "versePage": {
-    "title": "Bhagavad Gita Chapter {c} Verse {v} — meaning and translation",
-    "description": "Bhagavad Gita (Geetha, Bhagavat Gita) Chapter {c}, shlok {v} — {name}, adhyay {c}: Sanskrit in Devanagari with English and Hindi meaning.",
+    "title": "Bhagavad Gita {c}.{v}: Chapter {c} Verse {v} Meaning in English and Hindi",
+    "description": "Read Bhagavad Gita {c}.{v}, from {name}, in Sanskrit with Hindi meaning.",
     "heading": "Bhagavad Gita Chapter {c}, Verse {v}",
-    "intro": "Shlok {v} (sloka {v}) of adhyaya {c} — {name} ({sa}), from the Bhagavad Geeta or Bhagavat Gita (भगवद्गीता). Open in Ask Krishna.",
+    "intro": "From {name}, in Sanskrit with English and Hindi meanings.",
     "readerLink": "Open this verse in Ask Krishna",
     "labels": {
       "sanskrit": "Sanskrit (Devanagari)",
