@@ -42,7 +42,7 @@
   };
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && AK.page === "index" && !event.target.closest("button,a")) AK.go("reflect");
+    if (event.key === "Enter" && AK.page === "index" && !event.target.closest("button,a") && !AK.$("dialog[open]")) AK.go("reflect");
     if (event.key === "Enter" && AK.page === "reflect" && AK.session?.receiveReady && !event.target.closest("button,a")) AK.go("passage");
     if (event.key === "Enter" && isReadPage && AK.readPhase === "purify" && AK.readPurifySession?.().readReady && !event.target.closest("button,a")) {
       AK.readAfterPurify();

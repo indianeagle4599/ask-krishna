@@ -327,9 +327,7 @@
       const kept = [...document.querySelectorAll("[data-chapter-text]")];
       // It stays rendered under the reader; inert keeps focus and screen readers out of it.
       kept.forEach((el) => { el.inert = true; });
-      // The home page's about section stays visible, above the footer.
-      const about = AK.$(".landing-about");
-      document.body.replaceChildren(topbar, AK.screen, ...(about ? [about] : []), footer, ...kept, ...(counter ? [counter] : []));
+      document.body.replaceChildren(topbar, AK.screen, footer, ...kept, ...(counter ? [counter] : []));
       AK._shell = true;
     } else {
       document.querySelector(".topbar")?.replaceWith(topbar);

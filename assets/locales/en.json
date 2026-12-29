@@ -53,5 +53,11 @@
     "mantra": "Hare Krishna Hare Krishna\nKrishna Krishna Hare Hare\nHare Rama Hare Rama\nRama Rama Hare Hare",
     "purification": "Om. Whether impure or pure, in any state, one who remembers the lotus-eyed Lord is purified within and without."
   },
+  "about": {
+    "label": "About",
+    "heading": "A quiet place to reflect with the Bhagavad Gita",
+    "text": "Begin with the Hare Krishna mahamantra, hold your question silently and receive up to five passages from the Gita. You can also read all 18 chapters in Sanskrit, with English or Hindi meaning. Nothing is typed, there is no account and no AI chatbot.",
+    "chapters": ["Arjuna Vishada Yoga", "Sankhya Yoga", "Karma Yoga", "Jnana Karma Sanyasa Yoga", "Karma Sanyasa Yoga", "Dhyana Yoga", "Jnana Vijnana Yoga", "Akshara Brahma Yoga", "Raja Vidya Raja Guhya Yoga", "Vibhuti Yoga", "Vishvarupa Darshana Yoga", "Bhakti Yoga", "Kshetra Kshetrajna Vibhaga Yoga", "Gunatraya Vibhaga Yoga", "Purushottama Yoga", "Daivasura Sampad Vibhaga Yoga", "Shraddhatraya Vibhaga Yoga", "Moksha Sanyasa Yoga"]
+  },
   "disclaimer": "This page presents verses from the Bhagavad Gita for reflection and inspiration. Interpretations of ancient wisdom can vary across traditions, teachers, and contexts. The passages shown may offer guidance, but they are not guaranteed answers or substitutes for your own judgment."
 }

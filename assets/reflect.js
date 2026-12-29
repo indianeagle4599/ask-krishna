@@ -31,12 +31,29 @@
     AK.render();
   };
 
+  // The about text is static HTML for search engines; here it opens from the top bar.
+  const about = AK.$(".landing-about");
+
+  AK.about = function () {
+    if (AK.text("about.heading")) {
+      about.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = AK.text(el.dataset.i18n); });
+      const chapters = AK.text("about.chapters");
+      about.querySelectorAll("ol a").forEach((a, i) => { a.textContent = `${i + 1}. ${chapters[i]}`; });
+    }
+    const open = AK.button("", () => about.showModal(), "icon-button about-button");
+    open.append(AK.maskIcon("info"));
+    open.setAttribute("aria-label", AK.text("about.label"));
+    AK.$(".settings").prepend(open);
+    document.body.append(about);
+  };
+
   AK.home = function () {
     AK.resetSession();
     const content = document.createElement("section");
     content.className = "center";
     content.append(AK.sacredBlock("mantra"), AK.button(AK.text("actions.begin"), () => AK.go("reflect")));
     AK.pageFrame(content);
+    AK.about();
   };
 
   AK.reflect = function () {
