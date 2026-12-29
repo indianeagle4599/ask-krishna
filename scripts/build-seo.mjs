@@ -83,11 +83,34 @@ function today() {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-function snippet(text, max = 120) {
-  const flat = String(text ?? "").replace(/\s+/g, " ").trim();
-  if (!flat) return "";
+function snippet(text, max = 150) {
+  const flat = String(text ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(The Blessed Lord|Arjuna|Sanjaya|Dhritarashtra) said /, "$1 said: ");
+  if (flat === "Swami Sivananda did not comment on this sloka") return "";
   if (flat.length <= max) return flat;
-  return `${flat.slice(0, max - 1).trim()}…`;
+  return `${flat.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/, "")}…`;
+}
+
+// Devanagari to IAST, worked out at build time.
+const CONSONANTS = Object.fromEntries(
+  "कk खkh गg घgh ङṅ चc छch जj झjh ञñ टṭ ठṭh डḍ ढḍh णṇ तt थth दd धdh नn पp फph बb भbh मm यy रr लl वv शś षṣ सs हh"
+    .split(" ").map((pair) => [pair[0], pair.slice(1)]),
+);
+const MARKS = {
+  "अ": "a", "आ": "ā", "ा": "ā", "इ": "i", "ि": "i", "ई": "ī", "ी": "ī", "उ": "u", "ु": "u", "ऊ": "ū", "ू": "ū",
+  "ऋ": "ṛ", "ृ": "ṛ", "ॄ": "ṝ", "ए": "e", "े": "e", "ऐ": "ai", "ै": "ai", "ओ": "o", "ो": "o", "औ": "au", "ौ": "au",
+  "ं": "ṃ", "ँ": "m̐", "ः": "ḥ", "ऽ": "'", "ॐ": "oṃ ", "्": "",
+};
+function transliterate(text) {
+  const iast = text
+    .replace(/\s*\((or|var)[^)]*\)/g, "")
+    .replace(/\|\|[०-९-]+\|\|$/, "||")
+    .replace(/[क-ह](?![ा-्])/g, "$&अ")
+    .replace(/[\u0900-\u097F]/g, (ch) => CONSONANTS[ch] ?? MARKS[ch] ?? ch);
+  if (/[\u0900-\u097F]/.test(iast)) throw new Error(`No transliteration for: ${text}`);
+  return iast;
 }
 
 function verseMeta(verse, chapter) {
@@ -96,17 +119,11 @@ function verseMeta(verse, chapter) {
     v: verse.verse,
     name: chapter.name,
     sa: chapter.sa,
-    snippet: snippet(en[verse.id]),
   };
-  const title = fill(config.versePage.title, values);
-  let description = fill(config.versePage.description, values);
-  if (values.snippet) {
-    const extra = ` ${values.snippet}`;
-    description = (description + extra).length <= 300 ? description + extra : description;
-  }
   return {
-    title,
-    description,
+    title: fill(config.versePage.title, values),
+    // The config description is the fallback for verses with no usable English.
+    description: snippet(en[verse.id]) || fill(config.versePage.description, values),
     heading: fill(config.versePage.heading, values),
     intro: fill(config.versePage.intro, values),
   };
@@ -378,6 +395,7 @@ ${READER_SCRIPTS}
       <section class="passage-card chapter-verse" id="${verse.chapter}-${verse.verse}">
         <h2 class="verse-label">${esc(labels.sanskrit || "Sanskrit (Devanagari)")}</h2>
         <p class="sanskrit-line" lang="sa">${lines(verse.sanskrit)}</p>
+        <p class="translit-line" lang="sa-Latn">${lines(transliterate(verse.sanskrit))}</p>
 ${meanings.join("\n")}
       </section>
     </div>

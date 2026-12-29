@@ -640,3 +640,39 @@ body[data-page="read"] .center {
 h2.ref {
   font-weight: 400;
 }
+
+/* Home page only: a short note and chapter links below the first screen. */
+.landing-about {
+  width: min(100%, 36rem);
+  margin: 0 auto;
+  padding: 1.5rem 1.15rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+body:not([data-page="index"]) .landing-about {
+  display: none;
+}
+
+.landing-about h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.landing-about a {
+  color: var(--accent);
+}
+
+.landing-about ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin: 1.25rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
