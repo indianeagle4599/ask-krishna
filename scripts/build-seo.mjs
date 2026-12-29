@@ -263,6 +263,7 @@ ${pager}
     <footer class="chapter-foot">
       <p>${esc(locales.en.disclaimer)}</p>
       <p>${esc(config.chapterPage.attribution)} <a href="${esc(config.noticeUrl)}">Details</a></p>
+      <p>© 2026 Hitesh Goyal</p>
     </footer>
   </article>
 ${COUNTER}
@@ -405,6 +406,7 @@ ${verseNav}
     <footer class="chapter-foot">
       <p>${esc(locales.en.disclaimer)}</p>
       <p>${esc(config.chapterPage.attribution)} <a href="${esc(config.noticeUrl)}">Details</a></p>
+      <p>© 2026 Hitesh Goyal</p>
     </footer>
   </article>
 ${COUNTER}

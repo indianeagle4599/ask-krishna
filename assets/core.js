@@ -308,7 +308,7 @@
     link.href = "https://hiteshgoyal.me";
     link.rel = "author";
     link.textContent = AK.text("authorName") || "Hitesh Goyal";
-    credit.append(link);
+    credit.append("© 2026 ", link);
     el.append(note, credit);
     return el;
   };
