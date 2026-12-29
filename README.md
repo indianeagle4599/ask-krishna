@@ -171,7 +171,7 @@ It uses Node's built-in modules only. Do not edit the generated files or the mar
 
 Published via GitHub Pages at [https://hiteshgoyal.me/ask-krishna/](https://hiteshgoyal.me/ask-krishna/). Canonical URLs, `sitemap.xml`, and `llms.txt` use that base path.
 
-Crawlers read `robots.txt` only from the host root (`https://hiteshgoyal.me/robots.txt`). That file allows crawling and points at `https://hiteshgoyal.me/sitemap.xml`, which today lists the project card at `/projects/?slug=ask-krishna` and does not list this app’s URLs. `https://hiteshgoyal.me/ask-krishna/robots.txt` is still served for completeness, but crawlers do not apply a robots file from a sub-path. The app sitemap remains at `https://hiteshgoyal.me/ask-krishna/sitemap.xml` (home, reader, and all 18 chapter pages). The root sitemap needs those URLs, or a line pointing at the app sitemap, before crawlers are told about them—that root file lives outside this repo.
+Crawlers read `robots.txt` only from the host root (`https://hiteshgoyal.me/robots.txt`). That file allows crawling and points at `https://hiteshgoyal.me/sitemap.xml`, a sitemap index that lists this app’s sitemap, `https://hiteshgoyal.me/ask-krishna/sitemap.xml`, alongside the portfolio, Flodoro, and Cognify sitemaps. `https://hiteshgoyal.me/ask-krishna/robots.txt` is still served for completeness, but crawlers do not apply a robots file from a sub-path. The app sitemap at `https://hiteshgoyal.me/ask-krishna/sitemap.xml` lists the home page, the reader, the 18 chapter pages, and all 701 verse pages.
 
 ## Data
 
